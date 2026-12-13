@@ -43,5 +43,7 @@ def main():
     else:
         crawler=Crawler(max_pages=a.max_pages,workers=a.workers,crawl_delay=a.delay,respect_robots=not a.ignore_robots)
         docs=crawler.crawl(a.seeds)
+        engine.index_documents(docs)
         print(f'pages={len(docs)} fetched={crawler.stats.fetched} blocked={crawler.stats.blocked_robots} retries={crawler.stats.retries} errors={crawler.stats.errors} elapsed_ms={crawler.stats.elapsed_ms:.2f}')
+        print(f'indexed={len(docs)} documents={len(engine.index.documents)}')
 if __name__=='__main__': main()
